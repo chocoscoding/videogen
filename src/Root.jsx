@@ -28,6 +28,7 @@ import { Composition } from "remotion";
 import { MotivationalReel } from "./compositions/MotivationalReel";
 import { ReelThumbnailComp } from "./compositions/ReelThumbnailComp";
 import { YoutubeThumbnailComp } from "./compositions/YoutubeThumbnailComp";
+import { CodeTutorial } from "./compositions/CodeTutorial";
 import { VIDEO_FORMATS } from "./utils/timing";
 
 export const RemotionRoot = () => {
@@ -43,6 +44,34 @@ export const RemotionRoot = () => {
         width={VIDEO_FORMATS.reel.width}
         height={VIDEO_FORMATS.reel.height}
         defaultProps={{}}
+      />
+
+      <Composition
+        id="CodeTutorialReel"
+        component={CodeTutorial}
+        durationInFrames={300}
+        fps={30}
+        width={VIDEO_FORMATS.reel.width}
+        height={VIDEO_FORMATS.reel.height}
+        defaultProps={{
+          title: "BUILD A REACT APP",
+          subtitle: "In under 60 seconds",
+          accentWord: "REACT",
+        }}
+      />
+
+      <Composition
+        id="CodeTutorialLandscape"
+        component={CodeTutorial}
+        durationInFrames={300}
+        fps={30}
+        width={VIDEO_FORMATS.landscape.width}
+        height={VIDEO_FORMATS.landscape.height}
+        defaultProps={{
+          title: "BUILD A REACT APP",
+          subtitle: "In under 60 seconds",
+          accentWord: "REACT",
+        }}
       />
 
       {/* ─── THUMBNAILS ─────────────────────────────────────────────── */}
