@@ -1,0 +1,32 @@
+{
+  "name": "videogen",
+  "version": "1.0.0",
+  "description": "Social media video generation system built with Remotion",
+  "main": "src/index.jsx",
+  "scripts": {
+    "start": "npx remotion studio src/index.jsx",
+    "studio": "npx remotion studio src/index.jsx",
+    "render": "npx remotion render src/index.jsx",
+    "render:reel": "npx remotion render src/index.jsx MotivationalReel out/reel.mp4",
+    "render:thumb:reel": "npx remotion still src/index.jsx ReelThumbnailComp out/reel-thumb.jpg --frame=0",
+    "render:thumb:youtube": "npx remotion still src/index.jsx YoutubeThumbnailComp out/yt-thumb.jpg --frame=0",
+    "build": "npx remotion render src/index.jsx"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chocoscoding/videogen.git"
+  },
+  "keywords": ["remotion", "video", "social-media", "reels", "animation"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.474",
+    "@remotion/player": "^4.0.474",
+    "framer-motion": "^12.40.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-sound": "^1.2.0",
+    "remotion": "^4.0.474",
+    "tailwindcss": "^4.3.0"
+  }
+}
