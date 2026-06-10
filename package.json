@@ -8,6 +8,8 @@
     "studio": "npx remotion studio src/index.jsx",
     "render": "npx remotion render src/index.jsx",
     "render:reel": "npx remotion render src/index.jsx MotivationalReel out/reel.mp4",
+    "render:tutorial": "npx remotion render src/index.jsx CodingTutorialVideo out/tutorial.mp4",
+    "render:tutorial:reel": "npx remotion render src/index.jsx CodingTutorialReel out/tutorial-reel.mp4",
     "render:thumb:reel": "npx remotion still src/index.jsx ReelThumbnailComp out/reel-thumb.jpg --frame=0",
     "render:thumb:youtube": "npx remotion still src/index.jsx YoutubeThumbnailComp out/yt-thumb.jpg --frame=0",
     "build": "npx remotion render src/index.jsx"
