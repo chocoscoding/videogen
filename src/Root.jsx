@@ -21,32 +21,84 @@
  *
  * RENDER COMMANDS:
  * npx remotion render src/index.jsx MotivationalReel out/reel.mp4
+ * npx remotion render src/index.jsx TechReel out/tech-reel.mp4
+ * npx remotion render src/index.jsx BusinessReel out/business-reel.mp4
+ * npx remotion render src/index.jsx LifestyleReel out/lifestyle-reel.mp4
  * npx remotion still src/index.jsx ReelThumbnailComp out/thumb.jpg --frame=0
+ * npx remotion still src/index.jsx YoutubeThumbnailComp out/yt-thumb.jpg --frame=0
  */
 
 import { Composition } from "remotion";
+
+// ─── Compositions ─────────────────────────────────────────────────────────────
 import { MotivationalReel } from "./compositions/MotivationalReel";
+import { TechReel } from "./compositions/TechReel";
+import { BusinessReel } from "./compositions/BusinessReel";
+import { LifestyleReel } from "./compositions/LifestyleReel";
+
+// ─── Thumbnails ───────────────────────────────────────────────────────────────
 import { ReelThumbnailComp } from "./compositions/ReelThumbnailComp";
 import { YoutubeThumbnailComp } from "./compositions/YoutubeThumbnailComp";
+
+// ─── Utils ────────────────────────────────────────────────────────────────────
 import { VIDEO_FORMATS } from "./utils/timing";
 
 export const RemotionRoot = () => {
   return (
     <>
-      {/* ─── REELS ──────────────────────────────────────────────────── */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* REELS (9:16 vertical — Instagram, TikTok, YouTube Shorts)          */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
 
+      {/* Motivational — dark gold, particles, quote, stats, bullet list */}
       <Composition
         id="MotivationalReel"
         component={MotivationalReel}
-        durationInFrames={420}  // 14 seconds @ 30fps
+        durationInFrames={420}
         fps={30}
         width={VIDEO_FORMATS.reel.width}
         height={VIDEO_FORMATS.reel.height}
         defaultProps={{}}
       />
 
-      {/* ─── THUMBNAILS ─────────────────────────────────────────────── */}
+      {/* Tech — neon cyber, glitch text, grid bg, circular progress, cards */}
+      <Composition
+        id="TechReel"
+        component={TechReel}
+        durationInFrames={300}
+        fps={30}
+        width={VIDEO_FORMATS.reel.width}
+        height={VIDEO_FORMATS.reel.height}
+        defaultProps={{}}
+      />
 
+      {/* Business — dark gold, mask reveal, stat counters, quote, steps */}
+      <Composition
+        id="BusinessReel"
+        component={BusinessReel}
+        durationInFrames={390}
+        fps={30}
+        width={VIDEO_FORMATS.reel.width}
+        height={VIDEO_FORMATS.reel.height}
+        defaultProps={{}}
+      />
+
+      {/* Lifestyle — morph bg, word highlight, info cards, emoji rain */}
+      <Composition
+        id="LifestyleReel"
+        component={LifestyleReel}
+        durationInFrames={300}
+        fps={30}
+        width={VIDEO_FORMATS.reel.width}
+        height={VIDEO_FORMATS.reel.height}
+        defaultProps={{}}
+      />
+
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* THUMBNAILS (static still frames)                                   */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+
+      {/* Reel Thumbnail — 9:16 for Instagram/TikTok cover */}
       <Composition
         id="ReelThumbnailComp"
         component={ReelThumbnailComp}
@@ -61,6 +113,7 @@ export const RemotionRoot = () => {
         }}
       />
 
+      {/* YouTube Thumbnail — 16:9 for YouTube */}
       <Composition
         id="YoutubeThumbnailComp"
         component={YoutubeThumbnailComp}
