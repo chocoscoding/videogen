@@ -31,6 +31,7 @@ import { MotivationalReel } from "./compositions/MotivationalReel";
 import { ReelThumbnailComp } from "./compositions/ReelThumbnailComp";
 import { YoutubeThumbnailComp } from "./compositions/YoutubeThumbnailComp";
 import { CodingTutorialVideo, TOTAL_FRAMES } from "./compositions/CodingTutorialVideo";
+import { DSAlgorithmVideo, DS_TOTAL_FRAMES } from "./compositions/DSAlgorithmVideo";
 import { VIDEO_FORMATS } from "./utils/timing";
 
 // ─── Shared defaultProps for CodingTutorialVideo ─────────────────────────────
@@ -108,6 +109,51 @@ export const RemotionRoot = () => {
         height={VIDEO_FORMATS.reel.height} // 1920
         defaultProps={{
           ...TUTORIAL_DEFAULT_PROPS,
+          reelMode: true,
+        }}
+      />
+
+      {/* ─── JS DATA STRUCTURES & ALGORITHMS ───────────────────────── */}
+
+      {/*
+        DSAlgorithmVideo — 16:9 YouTube landscape format
+        Full 44-second tutorial covering Arrays, Linked Lists, Trees,
+        Hash Maps, Stacks, Queues, and Graph BFS with live animations.
+
+        Render: npx remotion render src/index.jsx DSAlgorithmVideo out/ds-video.mp4
+      */}
+      <Composition
+        id="DSAlgorithmVideo"
+        component={DSAlgorithmVideo}
+        durationInFrames={DS_TOTAL_FRAMES}   // 1320f = 44s @ 30fps
+        fps={30}
+        width={VIDEO_FORMATS.landscape.width}   // 1920
+        height={VIDEO_FORMATS.landscape.height} // 1080
+        defaultProps={{
+          accentColor: "#00D4FF",
+          bgColor: "#0A0E1A",
+          brandName: "@jsmastery",
+          reelMode: false,
+        }}
+      />
+
+      {/*
+        DSAlgorithmReel — 9:16 portrait/reel variant of the same video.
+        Layout auto-adapts to portrait. Use for Instagram/TikTok/YouTube Shorts.
+
+        Render: npx remotion render src/index.jsx DSAlgorithmReel out/ds-reel.mp4
+      */}
+      <Composition
+        id="DSAlgorithmReel"
+        component={DSAlgorithmVideo}
+        durationInFrames={DS_TOTAL_FRAMES}   // 1320f = 44s @ 30fps
+        fps={30}
+        width={VIDEO_FORMATS.reel.width}   // 1080
+        height={VIDEO_FORMATS.reel.height} // 1920
+        defaultProps={{
+          accentColor: "#00D4FF",
+          bgColor: "#0A0E1A",
+          brandName: "@jsmastery",
           reelMode: true,
         }}
       />
